@@ -1,0 +1,93 @@
+{% extends 'expenses/base.html' %}
+
+{% block title %}Expense #{{ expense.id }} - Expense Tracker{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<div class="page-header">
+    <div class="page-header-content">
+        <h2 class="page-title">
+            <i class="fas fa-file-alt"></i>
+            Expense Details
+        </h2>
+        <a href="{% url 'expense_list' %}" class="btn btn-secondary">
+            <i class="fas fa-arrow-left"></i>
+            Back to List
+        </a>
+    </div>
+</div>
+
+<!-- Detail Card -->
+<div class="detail-card">
+    <div class="detail-header">
+        <div class="detail-icon
+            {% if expense.category == 'Food & Dining' %}cat-food
+            {% elif expense.category == 'Transportation' %}cat-transport
+            {% elif expense.category == 'Shopping' %}cat-shopping
+            {% elif expense.category == 'Entertainment' %}cat-entertainment
+            {% elif expense.category == 'Bills & Utilities' %}cat-bills
+            {% elif expense.category == 'Healthcare' %}cat-healthcare
+            {% elif expense.category == 'Travel' %}cat-travel
+            {% elif expense.category == 'Education' %}cat-education
+            {% else %}cat-other{% endif %}">
+            {% if expense.category == 'Food & Dining' %}<i class="fas fa-utensils"></i>
+            {% elif expense.category == 'Transportation' %}<i class="fas fa-car"></i>
+            {% elif expense.category == 'Shopping' %}<i class="fas fa-shopping-bag"></i>
+            {% elif expense.category == 'Entertainment' %}<i class="fas fa-film"></i>
+            {% elif expense.category == 'Bills & Utilities' %}<i class="fas fa-file-invoice-dollar"></i>
+            {% elif expense.category == 'Healthcare' %}<i class="fas fa-heartbeat"></i>
+            {% elif expense.category == 'Travel' %}<i class="fas fa-plane"></i>
+            {% elif expense.category == 'Education' %}<i class="fas fa-graduation-cap"></i>
+            {% else %}<i class="fas fa-tag"></i>{% endif %}
+        </div>
+        <div class="detail-info">
+            <h3>{{ expense.category }}</h3>
+            <div class="detail-meta">Expense #{{ expense.id }}</div>
+        </div>
+    </div>
+
+    <div class="detail-body">
+        <div class="detail-row">
+            <div class="detail-label">
+                <i class="fas fa-hashtag"></i>
+                ID
+            </div>
+            <div class="detail-value">{{ expense.id }}</div>
+        </div>
+        <div class="detail-row">
+            <div class="detail-label">
+                <i class="fas fa-tag"></i>
+                Category
+            </div>
+            <div class="detail-value">{{ expense.category }}</div>
+        </div>
+        <div class="detail-row">
+            <div class="detail-label">
+                <i class="fas fa-dollar-sign"></i>
+                Amount
+            </div>
+            <div class="detail-value amount">${{ expense.amount|floatformat:2 }}</div>
+        </div>
+        <div class="detail-row">
+            <div class="detail-label">
+                <i class="far fa-calendar-alt"></i>
+                Created
+            </div>
+            <div class="detail-value">
+                {% if expense.created_at %}
+                    {{ expense.created_at|date:"F d, Y" }} at {{ expense.created_at|time:"g:i A" }}
+                {% else %}
+                    N/A
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <div class="detail-actions">
+        <a href="{% url 'delete_expense' expense.id %}" class="btn btn-danger">
+            <i class="fas fa-trash-alt"></i>
+            Delete Expense
+        </a>
+    </div>
+</div>
+{% endblock %}

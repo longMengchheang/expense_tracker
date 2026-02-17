@@ -1,0 +1,124 @@
+{% extends 'expenses/base.html' %}
+
+{% block title %}All Expenses - Expense Tracker{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<div class="page-header">
+    <div class="page-header-content">
+        <h2 class="page-title">
+            <i class="fas fa-wallet"></i>
+            Your Expenses
+        </h2>
+        <a href="{% url 'add_expense' %}" class="btn btn-primary">
+            <i class="fas fa-plus"></i>
+            Add Expense
+        </a>
+    </div>
+</div>
+
+<!-- Statistics Cards -->
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-icon primary">
+            <i class="fas fa-dollar-sign"></i>
+        </div>
+        <div class="stat-label">Total Expenses</div>
+        <div class="stat-value currency">
+            <span class="currency-symbol">$</span>{{ total|floatformat:2 }}
+        </div>
+    </div>
+    
+    <div class="stat-card">
+        <div class="stat-icon secondary">
+            <i class="fas fa-calendar-alt"></i>
+        </div>
+        <div class="stat-label">This Month</div>
+        <div class="stat-value currency">
+            <span class="currency-symbol">$</span>{{ monthly_total|default:"0.00" }}
+        </div>
+    </div>
+    
+    <div class="stat-card">
+        <div class="stat-icon success">
+            <i class="fas fa-tags"></i>
+        </div>
+        <div class="stat-label">Categories Used</div>
+        <div class="stat-value">{{ category_count|default:expenses|length }}</div>
+    </div>
+</div>
+
+<!-- Expenses Section -->
+<div class="section-header">
+    <h3 class="section-title">
+        <i class="fas fa-receipt"></i>
+        Recent Transactions
+    </h3>
+    <span class="expense-count">{{ expenses|length }} expense{{ expenses|pluralize }}</span>
+</div>
+
+{% if expenses %}
+    <div class="expense-list">
+        {% for expense in expenses %}
+        <div class="expense-card">
+            <div class="card-icon
+                {% if expense.category == 'Food & Dining' %}cat-food
+                {% elif expense.category == 'Transportation' %}cat-transport
+                {% elif expense.category == 'Shopping' %}cat-shopping
+                {% elif expense.category == 'Entertainment' %}cat-entertainment
+                {% elif expense.category == 'Bills & Utilities' %}cat-bills
+                {% elif expense.category == 'Healthcare' %}cat-healthcare
+                {% elif expense.category == 'Travel' %}cat-travel
+                {% elif expense.category == 'Education' %}cat-education
+                {% else %}cat-other{% endif %}">
+                {% if expense.category == 'Food & Dining' %}<i class="fas fa-utensils"></i>
+                {% elif expense.category == 'Transportation' %}<i class="fas fa-car"></i>
+                {% elif expense.category == 'Shopping' %}<i class="fas fa-shopping-bag"></i>
+                {% elif expense.category == 'Entertainment' %}<i class="fas fa-film"></i>
+                {% elif expense.category == 'Bills & Utilities' %}<i class="fas fa-file-invoice-dollar"></i>
+                {% elif expense.category == 'Healthcare' %}<i class="fas fa-heartbeat"></i>
+                {% elif expense.category == 'Travel' %}<i class="fas fa-plane"></i>
+                {% elif expense.category == 'Education' %}<i class="fas fa-graduation-cap"></i>
+                {% else %}<i class="fas fa-tag"></i>{% endif %}
+            </div>
+            <div class="card-content">
+                <div class="card-category">
+                    {{ expense.category }}
+                </div>
+                <div class="card-date">
+                    <i class="far fa-clock"></i>
+                    {% if expense.created_at %}
+                        {{ expense.created_at|date:"M d, Y" }}
+                    {% else %}
+                        N/A
+                    {% endif %}
+                </div>
+            </div>
+            <div class="card-amount">
+                <span class="currency">$</span>{{ expense.amount|floatformat:2 }}
+            </div>
+            <div class="card-actions">
+                <a href="{% url 'expense_detail' expense.id %}" class="btn btn-ghost" title="View Details">
+                    <i class="fas fa-eye"></i>
+                </a>
+                <a href="{% url 'delete_expense' expense.id %}" class="btn btn-ghost" title="Delete">
+                    <i class="fas fa-trash-alt"></i>
+                </a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="empty-state">
+        <div class="empty-icon">
+            <i class="fas fa-receipt"></i>
+        </div>
+        <h3>No expenses yet!</h3>
+        <p>Start tracking your expenses by adding your first transaction. Your financial journey begins here.</p>
+        <a href="{% url 'add_expense' %}" class="btn btn-primary">
+            <i class="fas fa-plus"></i>
+            Add First Expense
+        </a>
+    </div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,67 @@
+{% extends 'expenses/base.html' %}
+
+{% block title %}Delete Expense - Expense Tracker{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<div class="page-header">
+    <div class="page-header-content">
+        <h2 class="page-title">
+            <i class="fas fa-exclamation-triangle"></i>
+            Delete Expense
+        </h2>
+        <a href="{% url 'expense_list' %}" class="btn btn-secondary">
+            <i class="fas fa-arrow-left"></i>
+            Back to List
+        </a>
+    </div>
+</div>
+
+<!-- Confirm Card -->
+<div class="confirm-card">
+    <div class="confirm-header">
+        <div class="confirm-icon">
+            <i class="fas fa-exclamation-triangle"></i>
+        </div>
+        <h3>Confirm Deletion</h3>
+    </div>
+
+    <div class="confirm-body">
+        <div class="confirm-item">
+            <span class="item-label">Category</span>
+            <span class="item-value">{{ expense.category }}</span>
+        </div>
+        <div class="confirm-item">
+            <span class="item-label">Amount</span>
+            <span class="item-value">${{ expense.amount|floatformat:2 }}</span>
+        </div>
+        <div class="confirm-item">
+            <span class="item-label">Date</span>
+            <span class="item-value">
+                {% if expense.created_at %}
+                    {{ expense.created_at|date:"F d, Y" }}
+                {% else %}
+                    N/A
+                {% endif %}
+            </span>
+        </div>
+        
+        <div class="confirm-warning">
+            <i class="fas fa-info-circle"></i>
+            This action cannot be undone. This expense will be permanently deleted.
+        </div>
+    </div>
+
+    <form method="post" class="confirm-actions">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">
+            <i class="fas fa-trash-alt"></i>
+            Yes, Delete
+        </button>
+        <a href="{% url 'expense_list' %}" class="btn btn-secondary">
+            <i class="fas fa-times"></i>
+            Cancel
+        </a>
+    </form>
+</div>
+{% endblock %}
